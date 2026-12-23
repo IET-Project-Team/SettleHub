@@ -35,3 +35,7 @@ Thumbs.db
 .settings/
 .project
 .classpath
+
+# Local AI & context docs (do not push)
+AGENTS.md
+PROJECT_CONTEXT.md
