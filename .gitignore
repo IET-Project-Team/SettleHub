@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Builds
+frontend/dist/
+backend/target/
+*.class
+*.jar
+*.war
+
+# Local uploads (do not commit user-uploaded images)
+uploads/
+backend/uploads/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-local.properties
+
+# Logs & temp
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.suo
+*.user
+.settings/
+.project
+.classpath
