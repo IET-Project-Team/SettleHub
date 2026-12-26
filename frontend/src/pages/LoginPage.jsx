@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import LiquidSculpture from '../components/ui/LiquidSculpture';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -126,11 +125,6 @@ export default function LoginPage() {
               Create an account
             </Link>
           </p>
-        </div>
-
-        {/* Right: Interactive 3D Liquid Sculpture */}
-        <div className="auth-visual-pane">
-          <LiquidSculpture />
         </div>
       </div>
     </div>
