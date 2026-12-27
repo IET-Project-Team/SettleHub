@@ -1,0 +1,655 @@
+/* Scoped SettleHub Landing & Dashboard styles (.sh-* prefix)
+   Kept strictly isolated from auth (.auth-*, .liq-*) pages. */
+
+.sh-page {
+  width: 100%;
+  color: var(--text);
+}
+
+.sh-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.sh-band {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  border-top: 1px solid var(--border);
+}
+
+.sh-band-tint {
+  background: color-mix(in srgb, var(--bg-subtle) 78%, transparent);
+}
+
+.sh-band-ink {
+  background: #0f172a;
+  color: #f8fafc;
+  border-top: none;
+}
+
+:root[data-theme='dark'] .sh-band-ink {
+  background: #0b1220;
+  border-top: 1px solid var(--border);
+}
+
+.sh-h2 {
+  font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  max-width: 22ch;
+}
+
+.sh-lead {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 56ch;
+  margin-top: 0.75rem;
+}
+
+.sh-band-ink .sh-lead {
+  color: rgba(248, 250, 252, 0.76);
+}
+
+.sh-sample-note {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.sh-band-ink .sh-sample-note {
+  color: rgba(248, 250, 252, 0.62);
+}
+
+/* 1. Opening Hero */
+.sh-hero {
+  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.sh-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.sh-hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.85rem);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.05;
+  max-width: 14ch;
+  margin-bottom: 1.15rem;
+}
+
+.sh-hero-copy {
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  color: var(--text-muted);
+  line-height: 1.62;
+  max-width: 48ch;
+  margin-bottom: 1.9rem;
+}
+
+.sh-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.sh-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.sh-hero-meta strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Hero Live Snapshot */
+.sh-snapshot {
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.sh-snapshot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sh-snapshot-head h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sh-snapshot-head span {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.sh-snapshot-list {
+  list-style: none;
+  margin: 0.9rem 0 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sh-snapshot-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  gap: 0.75rem;
+}
+
+.sh-state-done {
+  color: var(--success);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.sh-state-open {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.sh-meter {
+  height: 8px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+
+.sh-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+/* 2. Before & After Comparison */
+.sh-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 2.25rem;
+}
+
+.sh-compare-col {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--border);
+}
+
+.sh-compare-col.is-now {
+  border-top-color: var(--primary);
+}
+
+.sh-compare-col h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.sh-plain-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.sh-compare-col.is-now .sh-plain-list {
+  color: var(--text);
+}
+
+/* 3. PG Filter Demo */
+.sh-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin: 2rem 0 1.25rem;
+}
+
+.sh-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 170px;
+}
+
+.sh-filter-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sh-result-meta {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.sh-table-list {
+  border-top: 1px solid var(--border);
+}
+
+.sh-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.05rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sh-row-title {
+  font-size: 1rem;
+  font-weight: 680;
+}
+
+.sh-row-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.sh-row-price {
+  font-size: 1.05rem;
+  font-weight: 760;
+  white-space: nowrap;
+}
+
+.sh-row-price span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* 4. Live Roommate Compatibility Lab */
+.sh-split-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.sh-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.sh-score-panel {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 1.6rem;
+}
+
+.sh-score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.sh-score-num {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--primary);
+}
+
+.sh-score-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.sh-bar-item {
+  display: grid;
+  grid-template-columns: 110px 1fr 56px;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.sh-bar-val {
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Move-Out Bundles (Dark Band Scale Shift) */
+.sh-seg-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 1.75rem 0 1.5rem;
+}
+
+.sh-seg-tab {
+  border: none;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.72);
+  padding: 0.48rem 0.95rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sh-seg-tab.is-active {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.sh-bundle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.sh-bundle-item {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 1.4rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sh-bundle-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.sh-bundle-head h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.sh-bundle-price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sh-bundle-price strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.sh-bundle-price s {
+  font-size: 0.82rem;
+  color: rgba(248, 250, 252, 0.56);
+}
+
+.sh-bundle-parts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  font-size: 0.88rem;
+  color: rgba(248, 250, 252, 0.82);
+  margin: 0.85rem 0 1rem;
+}
+
+.sh-bundle-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: rgba(248, 250, 252, 0.65);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 0.75rem;
+}
+
+/* 6. Interactive Starter Checklist */
+.sh-check-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.sh-progress-big {
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.sh-check-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.sh-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sh-check-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.sh-check-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.sh-check-row.is-done label {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.sh-check-cat {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 7. Roles Section */
+.sh-roles-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: 2.25rem;
+}
+
+.sh-role-col {
+  padding-top: 1.15rem;
+  border-top: 2px solid var(--border);
+}
+
+.sh-role-col h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.sh-role-col p {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* 8. Closing CTA & Footer */
+.sh-cta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.sh-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.sh-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sh-footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.sh-footer-links a:hover {
+  color: var(--primary);
+}
+
+/* Dashboard Scoped Polish */
+.sh-dash-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.sh-dash-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.sh-dash-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sh-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.sh-dash-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+}
+
+.sh-dash-item h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.sh-dash-item p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.sh-dash-phase {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding-top: 0.15rem;
+}
+
+.sh-dash-phase.is-live {
+  color: var(--success);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sh-hero-grid,
+  .sh-compare,
+  .sh-split-lab,
+  .sh-check-layout,
+  .sh-bundle-grid,
+  .sh-roles-list,
+  .sh-dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sh-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+  }
+
+  .sh-row > :nth-child(2),
+  .sh-row > :nth-child(3) {
+    grid-column: 1;
+  }
+
+  .sh-row > :nth-child(4) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .sh-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
