@@ -22,7 +22,16 @@ The browser sends `X-SettleHub: browser` on every API request. Successful sign-i
 | `POST` | `/auth/logout` | Any | Revoke the current session and expire the browser cookie |
 | `GET` | `/cities` | Public | List active cities (Pune first) |
 | `GET` | `/profile/me` | Any | Get current user's profile |
-| `PUT` | `/profile/me` | Any | Update city, area, budget, occupation, userType |
+| `PUT` | `/profile/me` | Any signed-in user | Save name, phone, cityId, preferredArea, budgetMin, budgetMax, occupation, userType and bio |
+| `GET` | `/profile/me/photo` | Owner | JPEG with no-store or 204 if absent |
+| `POST` | `/profile/me/photo` | Owner | Multipart photo, JPEG/PNG up to 2 MiB, 16 megapixels and 8192 px per side. Returns the normalized JPEG |
+| `DELETE` | `/profile/me/photo` | Owner | Remove photo, 204 |
+
+### Profile details
+
+PUT requires a nonblank name and existing cityId. Phone is optional with 7–15 digits, optional leading +, spaces, parentheses or hyphens, up to 20 characters. Each budget limit accepts null or whole rupees from 0 to 2147483647. Minimum cannot exceed maximum. Fractional JSON numbers are rejected for integer fields across the API. Invalid input returns 400. Use the fields map when supplied.
+
+GET and PUT include completion. For example, with name, cityId, userType, preferredArea, both valid budget limits and occupation present, the result is `{"completed":6,"total":8,"percent":75,"missing":["phone","bio"]}`. See the [scoring and storage guide](phase-2c-review.md).
 
 ## 2. File Uploads (P3)
 | Method | Endpoint | Auth | Purpose |

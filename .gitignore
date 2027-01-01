@@ -41,3 +41,4 @@ Thumbs.db
 # Local email previews
 backend/.local-mail/
 .local-mail/
+.profile-photos/

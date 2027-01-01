@@ -4,6 +4,28 @@ import com.settlehub.entity.Role;
 import com.settlehub.entity.UserType;
 
 public class ProfileDto {
+    public record Completion(int completed, int total, int percent, java.util.List<String> missing) {}
+
+    public Completion getCompletion() {
+        var items = new java.util.LinkedHashMap<String, Boolean>();
+        items.put("name", present(name));
+        items.put("cityId", cityId != null);
+        items.put("userType", userType != null);
+        items.put("preferredArea", present(preferredArea));
+        items.put("budget", budgetMin != null && budgetMax != null
+                && budgetMin >= 0 && budgetMin <= budgetMax);
+        items.put("occupation", present(occupation));
+        items.put("phone", present(phone));
+        items.put("bio", present(bio));
+        var missing = items.keySet().stream().filter(key -> !items.get(key)).toList();
+        int completed = items.size() - missing.size();
+        return new Completion(completed, items.size(), Math.round(100f * completed / items.size()), missing);
+    }
+
+    private static boolean present(String value) {
+        return value != null && !value.isBlank();
+    }
+
     private Long userId;
     private String name;
     private String providerReview;

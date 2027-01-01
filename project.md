@@ -1,6 +1,6 @@
 # SettleHub | Shared project progress
 
-**Phase 2 is open. Phase 2B passed local verification. Next is Phase 2C, profile and dashboard improvements.**
+**Phase 2 is open. Phase 2C passed local verification. Team review and the Phase 2D checklist decision are next.**
 
 SettleHub is a three-person CDAC project for students and professionals relocating to Pune. It brings housing, roommate matching, move-out bundles and settling-in tasks into one application. The landing page includes interactive examples of planned features.
 
@@ -8,7 +8,17 @@ SettleHub is a three-person CDAC project for students and professionals relocati
 
 ## Get the latest progress
 
-From any branch, run these commands to read the published tracker without changing your files.
+For Phase 2C review before merge, use these commands from any branch. Fetch updates remote references and leaves your local edits alone.
+
+```sh
+git fetch origin
+git show origin/feat/phase-2c-profile-dashboard:project.md
+git show origin/feat/phase-2c-profile-dashboard:agent.md
+git show origin/feat/phase-2c-profile-dashboard:docs/phase-2c-review.md
+git diff --stat origin/main...origin/feat/phase-2c-profile-dashboard
+```
+
+After merge, use the shared main branch to see the latest milestone and workflow.
 
 ```sh
 git fetch origin
@@ -33,7 +43,7 @@ If Git reports divergence, inspect the branch history with your team before reco
 | 1 | Complete | Requirements, wireframes, reference schema and Git setup |
 | 2A | Implemented | Session handling, authorization, validation, rate limits and demo isolation |
 | 2B | Verified locally | Email verification, recovery, password changes, admin sign-in codes and provider decisions |
-| 2C | Next | Profile completeness, city loading and retry, actionable dashboard and mobile states |
+| 2C | Verified locally | Profile completeness, city loading and retry, actionable dashboard and mobile states |
 | 2D | Proposed | Agree on seven starter tasks, first progress indicator and city change behavior. Decide whether to bring initial persistence forward from Phase 5 |
 | 2E | Planned | Test the complete onboarding journey across roles, devices and MySQL |
 | 3A | Planned | Property management, local image uploads, map links, filters and visit requests |
@@ -43,13 +53,17 @@ If Git reports divergence, inspect the branch history with your team before reco
 | 6 | Decision after Phase 5 | Revisit food, transport and community before integration |
 | 7–8 | Planned | End-to-end verification, deployment, documentation and CDAC presentation |
 
-## Next work for the three contributors
+## Phase 2C peer review
+
+Start with the [walkthrough](docs/phase-2c-review.md). The dashboard reads eight completion items from the profile API and links to the next missing detail. Changing city clears the old area. A failed save preserves the draft. Photos save separately from the form, and theme choices stay in the current browser. Test with a separate local account and database.
+
+Review is pending. Record the reviewer, branch or commit, checks performed and outstanding issues in the pull request. Phase 2D still needs agreement on starter tasks, persistence and city changes.
 
 Proposed assignments until the team confirms names. Check the open pull requests before claiming work.
 
-| Owner | Phase 2C ticket | Evidence for review | Reviewer |
+| Owner | Review task | Evidence for review | Reviewer |
 | --- | --- | --- | --- |
-| A · identity and matching | Define profile completion fields with B and C. Add a regression test for two active sessions after a password change | Both old tokens return 401 and the new password works. Document the completion formula with one example | C |
+| A · identity and matching | Review the eight completion fields and run the two-session password regression | Both old tokens return 401 and the new password works. Document the completion formula with one example | C |
 | B · profiles and housing | Show field-specific profile errors and let the user retry a failed city load | Show invalid and valid budgets, retry and a saved city surviving refresh | A |
 | C · dashboard and marketplace | Show saved city and completion state, distinguish upcoming modules, check phone layout | Before and after screenshots at desktop and 390 px, plus a loading or error case | B |
 
@@ -67,6 +81,13 @@ Proposed assignments until the team confirms names. Check the open pull requests
 | [Security notes](docs/security.md) | Deployment constraints and dependency follow-up |
 
 ## Verified history and open work
+
+### 2027-01-01 · Phase 2C · feat/phase-2c-profile-dashboard
+
+- [Review guide](docs/phase-2c-review.md) covers the profile API, private photo storage, React editor, city retry, dashboard and settings. Assignments above are proposed for the team review.
+- Maven passed 30 tests with H2. Five frontend tests and the production build passed. Chrome against isolated MySQL and local test mail covered account flows, admin approval, city and save failures, profile refresh, photos and settings. Layout checks included 1366, 390 and 320 px.
+- No schema change after 2B. Configure private persistent storage with app.photo-dir for deployment. The release items below remain open.
+- Next, B can propose seven starter tasks, C can sketch the progress display and A can review persistence and city-change rules with both teammates before 2D.
 
 ### Phase 2A and 2B · [31e58a2](https://github.com/IET-Project-Team/SettleHub/commit/31e58a2)
 

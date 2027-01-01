@@ -18,3 +18,4 @@ app:
     allowed-origins: http://localhost:5173
   public-url: https://test.example.org
   mail-from: accounts@example.org
+  photo-dir: target/test-photos

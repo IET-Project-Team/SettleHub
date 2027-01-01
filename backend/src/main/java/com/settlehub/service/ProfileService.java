@@ -1,5 +1,7 @@
 package com.settlehub.service;
 
+import com.settlehub.exception.ProfileFieldException;
+
 import com.settlehub.dto.ProfileDto;
 import com.settlehub.dto.UpdateProfileRequest;
 import com.settlehub.entity.City;
@@ -39,18 +41,16 @@ public class ProfileService {
     public ProfileDto updateMyProfile(String email, UpdateProfileRequest request) {
         if (request.getBudgetMin() != null && request.getBudgetMax() != null
                 && request.getBudgetMin() > request.getBudgetMax()) {
-            throw new IllegalArgumentException("Minimum budget cannot exceed maximum budget");
+            throw new ProfileFieldException("budgetMax", "Maximum budget must be at least the minimum.");
         }
 
         User user = getUserByEmail(email);
         UserProfile profile = profileRepository.findByUserId(user.getId())
                 .orElseThrow(() -> new IllegalArgumentException("Profile not found"));
         City city = cityRepository.findById(request.getCityId()).filter(City::isActive)
-                .orElseThrow(() -> new IllegalArgumentException("Selected city not found"));
+                .orElseThrow(() -> new ProfileFieldException("cityId", "Choose an available city."));
 
-        if (request.getName() != null && !request.getName().isBlank()) {
-            user.setName(request.getName().trim());
-        }
+        user.setName(request.getName().strip());
         if (request.getPhone() != null) {
             user.setPhone(request.getPhone().trim());
         }
@@ -60,14 +60,18 @@ public class ProfileService {
         if (request.getUserType() != null) {
             profile.setUserType(request.getUserType());
         }
-        profile.setOccupation(request.getOccupation());
-        profile.setPreferredArea(request.getPreferredArea());
+        profile.setOccupation(clean(request.getOccupation()));
+        profile.setPreferredArea(clean(request.getPreferredArea()));
         profile.setBudgetMin(request.getBudgetMin());
         profile.setBudgetMax(request.getBudgetMax());
-        profile.setBio(request.getBio());
+        profile.setBio(clean(request.getBio()));
         profile = profileRepository.save(profile);
 
         return toDto(user, profile);
+    }
+
+    private static String clean(String value) {
+        return value == null || value.isBlank() ? null : value.strip();
     }
 
     private User getUserByEmail(String email) {

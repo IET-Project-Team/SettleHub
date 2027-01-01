@@ -23,6 +23,8 @@ public class RegisterRequest {
     private String password;
 
     @Size(max = 20)
+    @jakarta.validation.constraints.Pattern(regexp = "^$|^[+]?(?:[ ()-]*[0-9]){7,15}[ ()-]*$",
+            message = "Use 7 to 15 digits, with an optional leading +")
     private String phone;
 
     private Role role = Role.USER;

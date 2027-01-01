@@ -2,6 +2,22 @@
 
 Read [project.md](project.md) first. It owns milestone status, evidence and handoffs. This file describes how to work. Use [README.md](README.md) for local setup.
 
+## Review Phase 2C
+
+For Phase 2C review before merge, use these commands from any branch. Fetch updates remote references and leaves your local edits alone.
+
+```sh
+git fetch origin
+git show origin/feat/phase-2c-profile-dashboard:project.md
+git show origin/feat/phase-2c-profile-dashboard:agent.md
+git show origin/feat/phase-2c-profile-dashboard:docs/phase-2c-review.md
+git diff --stat origin/main...origin/feat/phase-2c-profile-dashboard
+```
+
+After merge, read both files from origin/main. For a local run before merge, start from a clean working tree and run `git switch --track origin/feat/phase-2c-profile-dashboard` once. If the local branch already exists, switch to it and run `git pull --ff-only` with its upstream configured. Keep personal changes on a separate branch.
+
+Follow the [review guide](docs/phase-2c-review.md) and the assignments in [project.md](project.md). Verify the saved dashboard after refresh, retry a failed city request, check a zero minimum rent and confirm photo isolation between accounts. Keep the photo directory private and separate for each environment. No additional schema migration is needed after 2B.
+
 ## Start a session
 
 1. Read the current request, tracker and relevant issue or pull request. Review `git status -sb`, `git log -3 --oneline` and `git diff --stat`. Check untracked files separately. Preserve teammates’ changes.
@@ -29,7 +45,7 @@ Read [project.md](project.md) first. It owns milestone status, evidence and hand
 | Change | Minimum evidence |
 | --- | --- |
 | Backend | From backend run `mvn clean package` including tests. Add a relevant success and failure test |
-| Frontend | From frontend use `npm ci` for a clean install, then `npm run build`. Check the changed journey at desktop and phone widths |
+| Frontend | From frontend use `npm ci` for a clean install, then `npm test` and `npm run build`. Check the changed journey at desktop and phone widths |
 | Account or schema change | Exercise the affected roles and failure cases on isolated MySQL. Use a local test mailbox |
 | Dependencies | Repeat npm and backend advisory checks and record remaining items |
 | Documentation only | Check links, filenames, tracker consistency and `git diff --check`. Do not present historical builds as new runs |
@@ -39,7 +55,7 @@ Read [project.md](project.md) first. It owns milestone status, evidence and hand
 1. Update [project.md](project.md) in the same PR as the feature. Record partial work even if checks failed. Update requirements, API, schema and setup docs where behavior changed.
 2. Inspect `git status --short`, `git diff` and `git diff --cached`. Stage specific paths. Keep the commit focused with a prefix such as feat, fix, test or docs. Do not change remotes or push without the user's authorization.
 3. Send the PR for peer review. A reviews B, B reviews C and C reviews A. Include the ticket, changed files, verification evidence, sanitized screenshots, migration instructions, limitations and next step. Merge after review.
-4. After publication verify the remote commit and read `git show origin/main:project.md`. Teammates can fetch and inspect it from any branch. See the tracker for fast-forward instructions.
+4. After pushing, compare HEAD with the remote feature branch and inspect both tracker files there. After merge, verify both files on origin/main. Teammates can fetch and inspect it from any branch. See the tracker for fast-forward instructions.
 5. For a paired coding session, show the user the diff, explain the important files and report tests and blockers. Respect review-only requests and pause before committing when asked.
 
 ## Design references

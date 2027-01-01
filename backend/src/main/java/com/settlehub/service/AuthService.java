@@ -1,5 +1,7 @@
 package com.settlehub.service;
 
+import com.settlehub.exception.ProfileFieldException;
+
 import com.settlehub.dto.AuthResponse;
 import com.settlehub.dto.LoginRequest;
 import com.settlehub.dto.RegisterRequest;
@@ -53,7 +55,7 @@ public class AuthService {
         String email = request.getEmail().trim().toLowerCase(Locale.ROOT);
         if (request.getBudgetMin() != null && request.getBudgetMax() != null
                 && request.getBudgetMin() > request.getBudgetMax()) {
-            throw new IllegalArgumentException("Minimum budget cannot exceed maximum budget");
+            throw new ProfileFieldException("budgetMax", "Maximum budget must be at least the minimum.");
         }
         if (DemoAccounts.reserved(email) || userRepository.existsByEmailIgnoreCase(email)) {
             throw new IllegalArgumentException("Unable to register with these details");
@@ -123,7 +125,7 @@ public class AuthService {
     private City resolveCity(Integer cityId) {
         if (cityId != null) {
             return cityRepository.findById(cityId).filter(City::isActive)
-                    .orElseThrow(() -> new IllegalArgumentException("Selected city not found"));
+                    .orElseThrow(() -> new ProfileFieldException("cityId", "Choose an available city."));
         }
         return cityRepository.findByCityNameIgnoreCase("Pune").filter(City::isActive)
                 .orElseGet(() -> cityRepository.findByActiveTrueOrderByIdAsc().stream().findFirst()

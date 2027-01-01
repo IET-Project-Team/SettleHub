@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
-import api from '../api/client';
+import { useCities, CityStatus } from '../components/ProfileShared';
 import { useAuth } from '../context/AuthContext';
 
 export default function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const [cities, setCities] = useState([]);
+  const { cities, status, retry } = useCities();
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({
     name: '',
@@ -25,15 +25,11 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    api.get('/cities')
-      .then(({ data }) => {
-        setCities(data);
-        if (data.length > 0) {
-          setForm((prev) => ({ ...prev, cityId: String((data.find(city => city.cityName === "Pune") ?? data[0]).id) }));
-        }
-      })
-      .catch(() => setCities([]));
-  }, []);
+    if (!cities.length) return;
+    setForm(prev => cities.some(city => String(city.id) === prev.cityId) ? prev : {
+      ...prev, cityId: String((cities.find(city => city.cityName === 'Pune') ?? cities[0]).id),
+    });
+  }, [cities]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -158,11 +154,12 @@ export default function RegisterPage() {
             </div>
             <div className="form-group">
               <label className="form-label" htmlFor="reg-city">City</label>
-              <select id="reg-city" name="cityId" className="form-select" value={form.cityId} onChange={handleChange} required>
+              <select id="reg-city" disabled={status !== 'ready'} name="cityId" className="form-select" value={form.cityId} onChange={handleChange} required>
                 {cities.map((c) => (
                   <option key={c.id} value={c.id}>{c.cityName}</option>
                 ))}
               </select>
+              <CityStatus status={status} retry={retry} />
             </div>
           </div>
 
@@ -203,7 +200,7 @@ export default function RegisterPage() {
             type="submit"
             className="btn btn-primary"
             style={{ width: '100%', padding: '0.72rem 1rem', marginTop: '0.2rem' }}
-            disabled={loading}
+            disabled={loading || status !== 'ready' || !form.cityId}
           >
             {loading ? 'Creating account...' : 'Create account'}
           </button>

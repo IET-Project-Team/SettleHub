@@ -75,3 +75,7 @@ For a fresh disposable database only, activate dev and demo and supply DEMO_PASS
 - [ER Diagram](docs/er-diagram.md)
 - [REST API Contract](docs/api-contract.md)
 - [UI Wireframes & Design Tokens](docs/ui-wireframes.md)
+
+## Phase 2C review
+
+Follow the [profile and dashboard walkthrough](docs/phase-2c-review.md). Run `npm test` and `npm run build` in frontend and `mvn clean package` in backend. Phase 2C requires no additional database migration after 2B. Profile photos default to `.profile-photos/` under the API working directory. Configure `app.photo-dir` to a private, writable, persistent directory per environment outside the web root.
