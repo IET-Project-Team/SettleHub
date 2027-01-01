@@ -6,6 +6,12 @@ A full-stack web platform that helps students and newly relocated employees sett
 
 ---
 
+## Team handoff
+
+Read [project.md](project.md) for current progress, open work and assignments. Follow [agent.md](agent.md) for the development and review process.
+
+Run `git fetch origin` and `git show origin/main:project.md` to inspect the latest published tracker without switching branches. With a clean working tree on main, run `git pull --ff-only origin main` to update your files. Back up any previously ignored personal copies of AGENTS.md and PROJECT_CONTEXT.md before the first update.
+
 ## Tech Stack
 - **Frontend:** React.js (Vite, React Router, Axios)
 - **Backend:** Java Spring Boot 3 (Spring Security + JWT, Spring Data JPA / Hibernate)
