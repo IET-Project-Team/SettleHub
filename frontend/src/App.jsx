@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import AccountPage from './pages/AccountPage';
 import ProviderReview from './pages/ProviderReview';
+import SettingsPage from './pages/SettingsPage';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -46,6 +47,7 @@ export default function App() {
               {['forgot-password', 'reset-password', 'verify-email', 'resend-verification'].map(action =>
                 <Route key={action} path={'/' + action} element={<AccountPage key={action} action={action} />} />
               )}
+              <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
               <Route path="/change-password" element={<ProtectedRoute><AccountPage action="change-password" /></ProtectedRoute>} />
               <Route path="/admin/providers" element={<ProtectedRoute><ProviderReview /></ProtectedRoute>} />
               <Route path="*" element={<Navigate to="/" replace />} />

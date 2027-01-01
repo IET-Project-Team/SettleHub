@@ -7,10 +7,13 @@ import jakarta.validation.constraints.Size;
 
 public class UpdateProfileRequest {
 
+    @jakarta.validation.constraints.NotBlank(message = "Enter your name")
     @Size(max = 120)
     private String name;
 
     @Size(max = 20)
+    @jakarta.validation.constraints.Pattern(regexp = "^$|^[+]?(?:[ ()-]*[0-9]){7,15}[ ()-]*$",
+            message = "Use 7 to 15 digits, with an optional leading +")
     private String phone;
 
     @NotNull(message = "City is required")

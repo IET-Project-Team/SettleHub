@@ -191,6 +191,29 @@ class AccountSecurityTest {
         login(NEXT).andExpect(status().isOk());
     }
 
+    @Test void passwordChangeRevokesBothExistingSessions() throws Exception {
+        verified();
+        String first = loginToken();
+        String second = loginToken();
+        assertNotEquals(first, second);
+        for (String token : new String[]{first, second}) {
+            mvc.perform(get("/api/profile/me").header("Authorization", token)).andExpect(status().isOk());
+        }
+        mvc.perform(post("/api/auth/change-password").header("Authorization", first)
+                .contentType("application/json").content(json.writeValueAsBytes(
+                        Map.of("currentPassword", PASS, "password", NEXT))))
+                .andExpect(status().isNoContent());
+        for (String token : new String[]{first, second}) {
+            mvc.perform(get("/api/profile/me").header("Authorization", token)).andExpect(status().isUnauthorized());
+        }
+        login(NEXT).andExpect(status().isOk());
+    }
+
+    private String loginToken() throws Exception {
+        var response = login(PASS).andExpect(status().isOk()).andReturn().getResponse();
+        return "Bearer " + json.readTree(response.getContentAsString()).get("token").asText();
+    }
+
     @Test void expiredAndSuspendedAccounts() throws Exception {
         User user = verified();
         String token = forgot();

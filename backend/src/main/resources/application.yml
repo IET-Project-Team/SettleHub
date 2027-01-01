@@ -8,6 +8,13 @@ server:
       force: true
 
 spring:
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  jackson:
+    deserialization:
+      accept-float-as-int: false
   application:
     name: settlehub-backend
   mail:

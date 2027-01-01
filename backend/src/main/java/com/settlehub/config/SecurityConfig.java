@@ -57,6 +57,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/profile/me").authenticated()
                         .requestMatchers(HttpMethod.PUT, "/api/profile/me").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/profile/me/photo").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/profile/me/photo").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/api/profile/me/photo").authenticated()
                         .anyRequest().denyAll()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

@@ -124,6 +124,8 @@ class AuthAndProfileIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(update)))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.completion.percent").value(100))
+                .andExpect(jsonPath("$.completion.missing").isEmpty())
                 .andExpect(jsonPath("$.name").value("Vikram S. Joshi"))
                 .andExpect(jsonPath("$.preferredArea").value("Hinjewadi"))
                 .andExpect(jsonPath("$.userType").value("PROFESSIONAL"));

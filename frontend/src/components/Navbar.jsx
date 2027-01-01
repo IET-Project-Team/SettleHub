@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <div className="container navbar-inner">
+      <div className={isAuthenticated ? 'container navbar-inner signed-in' : 'container navbar-inner'}>
         <Link to={isAuthenticated ? '/dashboard' : '/'} className="brand">
           <Compass size={22} />
           <span>SettleHub</span>
@@ -35,15 +35,15 @@ export default function Navbar() {
                 </span>
               )}
               <NavLink to="/dashboard" className="nav-link">Dashboard</NavLink>
-              <NavLink to="/profile" className="nav-link">
+              <NavLink to="/profile" className="nav-link profile-nav" aria-label="Profile">
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                   <UserCircle2 size={16} />
-                  {user?.name?.split(' ')[0] || 'Profile'}
+                  <span className="nav-first">{user?.name?.split(' ')[0] || 'Profile'}</span>
                 </span>
               </NavLink>
-              <button onClick={handleLogout} className="btn btn-outline btn-sm">
+              <button aria-label="Logout" onClick={handleLogout} className="btn btn-outline btn-sm">
                 <LogOut size={15} />
-                Logout
+                <span className="logout-label">Logout</span>
               </button>
             </>
           ) : (

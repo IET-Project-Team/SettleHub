@@ -16,6 +16,22 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(ProfileFieldException.class)
+    public ResponseEntity<Map<String, Object>> profileField(ProfileFieldException ex) {
+        return ResponseEntity.badRequest().body(Map.of("status", 400, "error", "Validation failed",
+                "fields", Map.of(ex.field(), ex.getMessage())));
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, Object>> tooLarge() {
+        return build(HttpStatus.PAYLOAD_TOO_LARGE, "Choose a photo up to 2 MB.");
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.support.MissingServletRequestPartException.class)
+    public ResponseEntity<Map<String, Object>> missingFile() {
+        return build(HttpStatus.BAD_REQUEST, "Choose a photo.");
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage());

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 
 const AuthContext = createContext(null);
@@ -21,6 +21,8 @@ function notifyTabs() {
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [checking, setChecking] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,14 +36,18 @@ export function AuthProvider({ children }) {
       .then(({ data, headers }) => {
         setSession({ user: { ...data, id: data.userId }, expiresAt: Date.parse(headers['x-session-expires']) });
       })
-      .catch(() => { if (!controller.signal.aborted) expire(); })
+      .catch(error => {
+        if (controller.signal.aborted) return;
+        if (error.response?.status === 401) expire();
+        else setFailed(true);
+      })
       .finally(() => { if (!controller.signal.aborted) setChecking(false); });
     return () => {
       controller.abort();
       channel?.close();
       window.removeEventListener('settlehub:expired', expire);
     };
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
     if (!session) return;
@@ -52,6 +58,7 @@ export function AuthProvider({ children }) {
   const authenticate = async (path, payload) => {
     const { data } = await api.post(path, payload);
     if (data.adminCodeRequired) return data;
+    setFailed(false);
     setSession(data);
     notifyTabs();
     return data.user;
@@ -63,15 +70,23 @@ export function AuthProvider({ children }) {
     notifyTabs();
   };
 
-  const updateStoredUser = patch => setSession(prev => prev && ({
+  const updateStoredUser = useCallback(patch => setSession(prev => prev && ({
     ...prev, user: { ...prev.user, ...patch },
-  }));
+  })), []);
 
-  if (checking) return <p className="container muted" role="status">Checking your session…</p>;
+  if (failed && !session && ['/profile', '/dashboard', '/change-password', '/settings', '/admin/providers'].includes(window.location.pathname)) {
+    return <div className="container page-section" role="alert">
+      <p>We couldn’t load your account. Check your connection and try again.</p>
+      <button className="btn btn-primary" onClick={() => {
+        setChecking(true); setFailed(false); setAttempt(n => n + 1);
+      }}>Retry profile</button>
+    </div>;
+  }
+  if (checking) return <div className="container profile-loading" role="status"><p>Checking your session…</p><div /><div /></div>;
 
   return (
     <AuthContext.Provider value={{
-      user: session?.user, isAuthenticated: Boolean(session),
+      user: session?.user, expiresAt: session?.expiresAt, isAuthenticated: Boolean(session),
       login: (email, password, code) => authenticate('/auth/login', { email, password, code }),
       register: payload => api.post('/auth/register', payload),
       clearSession: () => { setSession(null); notifyTabs(); },

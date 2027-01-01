@@ -20,12 +20,12 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('settlehub_theme', theme);
+    try { localStorage.setItem('settlehub_theme', theme); } catch { /* Storage disabled */ }
   }, [theme]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-accent', accent);
-    localStorage.setItem('settlehub_accent', accent);
+    try { localStorage.setItem('settlehub_accent', accent); } catch { /* Storage disabled */ }
   }, [accent]);
 
   const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
