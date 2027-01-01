@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -83,6 +84,7 @@ export default function ProfilePage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
           <div>
             <h2>My Profile</h2>
+            <Link to="/change-password" className="account-link">Change password</Link>
             <p className="muted" style={{ fontSize: '0.9rem' }}>{email}</p>
           </div>
           <span className="badge badge-blue">{role}</span>

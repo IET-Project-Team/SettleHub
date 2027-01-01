@@ -6,6 +6,9 @@ import com.settlehub.entity.UserStatus;
 public class UserSummaryDto {
     private Long id;
     private String name;
+    private String providerReview;
+    public String getProviderReview() { return providerReview; }
+    public void setProviderReview(String value) { providerReview = value; }
     private String email;
     private String phone;
     private Role role;

@@ -27,21 +27,33 @@ A full-stack web platform that helps students and newly relocated employees sett
 
 ---
 
-## Demo Accounts (Seeded in P2)
-| Role | Name | Email | Password | City / Area |
-| :--- | :--- | :--- | :--- | :--- |
-| `ADMIN` | SettleHub Admin | `admin@settlehub.in` | `Admin@123` | Pune (All) |
-| `PROVIDER` | Rajesh Kulkarni | `rajesh.owner@settlehub.in` | `Owner@123` | Pune — Hinjewadi |
-| `PROVIDER` | Sneha Deshmukh | `sneha.owner@settlehub.in` | `Owner@123` | Pune — Baner / Wakad |
-| `USER` | Aarav Sharma | `aarav.it@settlehub.in` | `User@123` | Pune — Hinjewadi |
-| `USER` | Priya Nair | `priya.dev@settlehub.in` | `User@123` | Pune — Hinjewadi |
-| `USER` | Rohan Patil | `rohan.student@settlehub.in` | `User@123` | Pune — Kharadi |
+## Running Phase 2 locally
+
+Use a Java 17 JDK, Maven, MySQL 8 and a current Node.js installation. In the backend directory, supply DB_URL, DB_USERNAME, DB_PASSWORD and JWT_SECRET in the process environment. JWT_SECRET must be a fresh Base64-encoded random key of at least 32 bytes. Never reuse the previous example key. A local-only alternative is an ignored file at backend/config/application-local.yml with these four uppercase keys.
+
+From backend, run `mvn spring-boot:run "-Dspring-boot.run.profiles=dev,local"` when using that file. With environment variables only, use the dev profile alone. From frontend, run `npm ci` and `npm run dev`. Open http://127.0.0.1:5173 and register an account.
+
+The dev profile binds the API to loopback, permits local HTTP cookies and allows Hibernate schema updates. Keep it off shared hosts. Production uses schema validation, HTTPS cookies and same-origin requests by default. See [Phase 2A controls and release checks](docs/security.md).
+
+## Email and account recovery
+
+When running the backend from its directory with dev,local and no SMTP_HOST, open the newest text file under **backend/.local-mail/**. It contains the same link or code a user would receive by email. This folder contains sensitive local test messages. Keep it private and clear it after testing.
+
+- Register and open the verification link within 24 hours. Enter your registration password, then sign in. Existing Phase 2A users can choose **Resend verification email** on the sign-in page.
+- Use **Forgot password?** for a 15-minute reset link. You can also change your password from **My Profile**. Both operations sign out all sessions.
+- Provider applicants wait for administrator review before receiving provider privileges. Admin sign-in requires a five-minute email code. Approve or decline applicants from the dashboard.
+
+See [email setup and database upgrade](docs/email-setup.md) for SMTP delivery, migration and troubleshooting.
+
+## Optional local demo
+
+For a fresh disposable database only, activate dev and demo and supply DEMO_PASSWORD as an environment variable. Use a unique passphrase of at least 15 characters and at most 72 UTF-8 bytes. The demo initializer creates six accounts including admin@settlehub.in, rajesh.owner@settlehub.in and aarav.it@settlehub.in. It keeps existing demo passwords and marks reserved demo identities verified. These identities are unavailable outside demo mode. No administrator is created in production.
 
 ---
 
 ## Phase-by-Phase Roadmap
-- **P1:** Requirements, UI design, database design *(in progress)*
-- **P2:** Registration, login, user profiles & demo data seeder
+- **P1:** Requirements, UI design, database design *(complete)*
+- **P2:** Registration, verified sign-in, account recovery, user profiles, provider approval and local demo data
 - **P3:** PG & Room Finder + Smart Roommate Finder
 - **P4:** Moving-Out & Bundle Marketplace + REST messaging
 - **P5:** New City Starter Checklist & Admin Dashboard

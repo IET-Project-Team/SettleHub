@@ -2,23 +2,15 @@ import axios from 'axios';
 
 const api = axios.create({
   baseURL: '/api',
-  headers: { 'Content-Type': 'application/json' },
-});
-
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('settlehub_token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
+  headers: { 'Content-Type': 'application/json', 'X-SettleHub': 'browser' },
+  timeout: 15000,
 });
 
 api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401 && !window.location.pathname.startsWith('/login')) {
-      localStorage.removeItem('settlehub_token');
-      localStorage.removeItem('settlehub_user');
+  response => response,
+  error => {
+    if (error.response?.status === 401 && error.config.url !== '/auth/login') {
+      window.dispatchEvent(new Event('settlehub:expired'));
     }
     return Promise.reject(error);
   }

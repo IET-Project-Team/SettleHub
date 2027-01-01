@@ -15,6 +15,8 @@ backend/uploads/
 
 # Environment & secrets
 .env
+.env.*
+!.env.example
 .env.local
 .env.*.local
 application-local.yml
@@ -39,3 +41,5 @@ Thumbs.db
 # Local AI & context docs (do not push)
 AGENTS.md
 PROJECT_CONTEXT.md
+backend/.local-mail/
+.local-mail/

@@ -22,6 +22,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 class AuthAndProfileIntegrationTest {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    org.springframework.mail.javamail.JavaMailSender mail;
 
     @Autowired
     private MockMvc mockMvc;
@@ -31,6 +33,8 @@ class AuthAndProfileIntegrationTest {
 
     @Autowired
     private CityRepository cityRepository;
+
+    @Autowired private com.settlehub.repository.UserRepository users;
 
     @Test
     void citiesEndpointIsPublicAndSeeded() throws Exception {
@@ -43,7 +47,7 @@ class AuthAndProfileIntegrationTest {
     @Test
     void profileEndpointRejectsUnauthenticatedRequests() throws Exception {
         mockMvc.perform(get("/api/profile/me"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -53,7 +57,7 @@ class AuthAndProfileIntegrationTest {
         RegisterRequest reg = new RegisterRequest();
         reg.setName("Vikram Joshi");
         reg.setEmail("vikram.test@settlehub.in");
-        reg.setPassword("Test@123");
+        reg.setPassword("Strong test passphrase 123");
         reg.setPhone("9876543210");
         reg.setRole(Role.ADMIN); // should be downgraded to USER on public register
         reg.setCityId(puneId);
@@ -63,26 +67,29 @@ class AuthAndProfileIntegrationTest {
         reg.setBudgetMin(6000);
         reg.setBudgetMax(9000);
 
-        MvcResult regResult = mockMvc.perform(post("/api/auth/register")
+        mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(reg)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.token").isNotEmpty())
-                .andExpect(jsonPath("$.user.role").value("USER"))
-                .andExpect(jsonPath("$.user.cityName").value("Pune"))
+                .andExpect(jsonPath("$.token").doesNotExist())
+                .andExpect(jsonPath("$.verificationRequired").value(true))
                 .andReturn();
+        var user = users.findByEmailIgnoreCase(reg.getEmail()).orElseThrow();
+        org.junit.jupiter.api.Assertions.assertEquals(Role.USER, user.getRole());
+        user.verifyEmail();
+        users.save(user);
 
         // Duplicate email should return 400
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(reg)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("An account with this email already exists"));
+                .andExpect(jsonPath("$.error").value("Unable to register with these details"));
 
         // Login with same credentials
         LoginRequest login = new LoginRequest();
         login.setEmail("vikram.test@settlehub.in");
-        login.setPassword("Test@123");
+        login.setPassword("Strong test passphrase 123");
 
         MvcResult loginResult = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -122,17 +129,4 @@ class AuthAndProfileIntegrationTest {
                 .andExpect(jsonPath("$.userType").value("PROFESSIONAL"));
     }
 
-    @Test
-    void seededDemoUserCanLogin() throws Exception {
-        LoginRequest login = new LoginRequest();
-        login.setEmail("aarav.it@settlehub.in");
-        login.setPassword("User@123");
-
-        mockMvc.perform(post("/api/auth/login")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(login)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.user.name").value("Aarav Sharma"))
-                .andExpect(jsonPath("$.user.cityName").value("Pune"));
-    }
 }

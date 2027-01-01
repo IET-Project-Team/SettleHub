@@ -548,3 +548,18 @@ a {
     padding: 1.5rem;
   }
 }
+
+.account-link {
+  display: block;
+  width: fit-content;
+  margin: 0.9rem 0;
+  color: var(--primary);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-wrapper > svg { color: var(--primary); margin-bottom: 0.75rem; }
+.auth-wrapper label.form-group { display: block; margin: 1rem 0; }
+.auth-wrapper label.form-group input { margin-top: 0.45rem; }
+.provider-review { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+.provider-review span { overflow-wrap: anywhere; margin-right: auto; }

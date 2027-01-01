@@ -24,6 +24,11 @@ export default function DashboardPage() {
           </Link>
         </header>
 
+        {user?.role === 'PROVIDER' && (
+          <p className="alert" role="status">Provider application · {user.providerReview === 'APPROVED'
+            ? 'Approved' : user.providerReview === 'REJECTED' ? 'Declined' : 'Awaiting administrator review'}</p>
+        )}
+        {user?.role === 'ADMIN' && <Link className="account-link" to="/admin/providers">Review provider applications</Link>}
         <div className="sh-dash-grid">
           <div className="sh-dash-item">
             <div>

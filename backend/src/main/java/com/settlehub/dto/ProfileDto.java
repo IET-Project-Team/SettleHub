@@ -6,6 +6,9 @@ import com.settlehub.entity.UserType;
 public class ProfileDto {
     private Long userId;
     private String name;
+    private String providerReview;
+    public String getProviderReview() { return providerReview; }
+    public void setProviderReview(String value) { providerReview = value; }
     private String email;
     private String phone;
     private Role role;

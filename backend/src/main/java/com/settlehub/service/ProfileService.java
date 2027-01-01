@@ -45,7 +45,7 @@ public class ProfileService {
         User user = getUserByEmail(email);
         UserProfile profile = profileRepository.findByUserId(user.getId())
                 .orElseThrow(() -> new IllegalArgumentException("Profile not found"));
-        City city = cityRepository.findById(request.getCityId())
+        City city = cityRepository.findById(request.getCityId()).filter(City::isActive)
                 .orElseThrow(() -> new IllegalArgumentException("Selected city not found"));
 
         if (request.getName() != null && !request.getName().isBlank()) {
@@ -82,6 +82,7 @@ public class ProfileService {
         dto.setEmail(user.getEmail());
         dto.setPhone(user.getPhone());
         dto.setRole(user.getRole());
+        if (user.getRole() == com.settlehub.entity.Role.PROVIDER) dto.setProviderReview(user.getProviderReview());
         dto.setCityId(profile.getCity().getId());
         dto.setCityName(profile.getCity().getCityName());
         dto.setUserType(profile.getUserType());

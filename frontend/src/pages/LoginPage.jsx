@@ -1,11 +1,14 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const [challenge, setChallenge] = useState(false);
+  const [code, setCode] = useState('');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -18,19 +21,23 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
     try {
-      await login(email, password);
+      const result = await login(email, password, challenge ? code.trim() : undefined);
+      if (result.adminCodeRequired) {
+        setChallenge(true);
+        return;
+      }
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.error || 'Could not sign in. Check your email and password.');
+      if (err.response?.data?.verificationRequired) {
+        navigate('/resend-verification', { state: { email } });
+        return;
+      }
+      setError(challenge && err.response?.status === 401
+        ? 'The code is incorrect or expired. Sign in again to get a new code.'
+        : err.response?.data?.error || 'Could not sign in. Check your email and password.');
     } finally {
       setLoading(false);
     }
-  };
-
-  const fillDemo = (demoEmail, demoPass) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setError('');
   };
 
   return (
@@ -41,6 +48,7 @@ export default function LoginPage() {
           Access your city workspace, saved profile, and upcoming modules.
         </p>
 
+        {state?.notice && <p className="alert alert-success" role="status">{state.notice}</p>}
         {error && (
           <div className="alert alert-error" role="alert">
             {error}
@@ -48,6 +56,15 @@ export default function LoginPage() {
         )}
 
         <form onSubmit={handleSubmit}>
+          {challenge ? <div className="form-group">
+            <label className="form-label" htmlFor="admin-code">Administrator sign-in code</label>
+            <p className="muted">Check your inbox. The code expires in five minutes.</p>
+            <input id="admin-code" className="form-input" required autoComplete="one-time-code"
+              value={code} onChange={event => setCode(event.target.value)} />
+            <button type="button" className="account-link" onClick={() => {
+              setChallenge(false); setCode(''); setError('');
+            }}>Return to sign in</button>
+          </div> : <>
           <div className="form-group">
             <label className="form-label" htmlFor="login-email">Email</label>
             <input
@@ -86,6 +103,8 @@ export default function LoginPage() {
             </div>
           </div>
 
+          <Link className="account-link" to="/forgot-password" state={{ email }}>Forgot password?</Link>
+          </>}
           <button
             type="submit"
             className="btn btn-primary"
@@ -95,35 +114,7 @@ export default function LoginPage() {
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
-
-        <div style={{ marginTop: '1.5rem', paddingTop: '1.1rem', borderTop: '1px solid var(--border)' }}>
-          <p className="muted" style={{ fontSize: '0.82rem', marginBottom: '0.6rem' }}>
-            Seeded demo accounts (fills email and password):
-          </p>
-          <div className="demo-chip-row">
-            <button
-              type="button"
-              className="demo-chip"
-              onClick={() => fillDemo('aarav.it@settlehub.in', 'User@123')}
-            >
-              User (Aarav)
-            </button>
-            <button
-              type="button"
-              className="demo-chip"
-              onClick={() => fillDemo('rajesh.owner@settlehub.in', 'Owner@123')}
-            >
-              Provider (Rajesh)
-            </button>
-            <button
-              type="button"
-              className="demo-chip"
-              onClick={() => fillDemo('admin@settlehub.in', 'Admin@123')}
-            >
-              Admin
-            </button>
-          </div>
-        </div>
+        <Link className="account-link" to="/resend-verification" state={{ email }}>Resend verification email</Link>
 
         <p className="muted" style={{ fontSize: '0.9rem', marginTop: '1.35rem', textAlign: 'center' }}>
           No account yet?{' '}

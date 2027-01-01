@@ -29,7 +29,7 @@ export default function RegisterPage() {
       .then(({ data }) => {
         setCities(data);
         if (data.length > 0) {
-          setForm((prev) => ({ ...prev, cityId: String(data[0].id) }));
+          setForm((prev) => ({ ...prev, cityId: String((data.find(city => city.cityName === "Pune") ?? data[0]).id) }));
         }
       })
       .catch(() => setCities([]));
@@ -43,13 +43,17 @@ export default function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if ([...form.password].length < 15 || new TextEncoder().encode(form.password).length > 72) {
+      setError('Use at least 15 characters and at most 72 UTF-8 bytes.');
+      return;
+    }
     setLoading(true);
     try {
       await register({
         ...form,
         cityId: form.cityId ? Number(form.cityId) : null,
       });
-      navigate('/dashboard');
+      navigate('/resend-verification', { replace: true, state: { email: form.email, sent: true } });
     } catch (err) {
       const fields = err.response?.data?.fields;
       const firstFieldErr = fields ? Object.values(fields)[0] : null;
@@ -118,14 +122,15 @@ export default function RegisterPage() {
               />
             </div>
             <div className="form-group">
-              <label className="form-label" htmlFor="reg-password">Password (min 6 chars)</label>
+              <label className="form-label" htmlFor="reg-password">Password (15+ characters, up to 72 UTF-8 bytes)</label>
               <div className="password-field">
                 <input
                   id="reg-password"
                   name="password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
-                  minLength={6}
+                  minLength={15}
+                  maxLength={72}
                   className="form-input"
                   value={form.password}
                   onChange={handleChange}

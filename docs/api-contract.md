@@ -1,15 +1,25 @@
 # New City Starter (SettleHub) — REST API Contract
 
-Base URL (local dev): `http://localhost:8080/api`  
-Auth header: `Authorization: Bearer <jwt_token>`
+Base URL (local dev): `http://127.0.0.1:8081/api`
+API clients send `Authorization: Bearer <jwt_token>` and receive `{ token, user }` after successful login.
+
+The browser sends `X-SettleHub: browser` on every API request. Successful sign-in sets an HttpOnly cookie and returns `{ user, expiresAt }` with Unix milliseconds. GET /profile/me includes X-Session-Expires as an HTTP date. Sessions expire after 15 minutes. A missing or invalid session returns 401, a forbidden action returns 403 and throttled requests return 429.
 
 ---
 
 ## 1. Auth & Profile (P2)
 | Method | Endpoint | Auth | Purpose |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/auth/register` | Public | Register `USER` or `PROVIDER`, create profile & generate checklist |
-| `POST` | `/auth/login` | Public | Login, returns `{ token, user }` |
+| `POST` | `/auth/register` | Public | Register `USER` or `PROVIDER`, create profile, return 201 with verificationRequired and no session |
+| `POST` | `/auth/login` | Public | Send email and password. Unverified returns 403 with verificationRequired. Admin returns 202 with adminCodeRequired, then repeat with code |
+| `POST` | `/auth/resend-verification` | Public | Send email. Generic 202 |
+| `POST` | `/auth/verify-email` | Public | Send token and registration password. Returns 204 |
+| `POST` | `/auth/forgot-password` | Public | Send email. Generic 202 |
+| `POST` | `/auth/reset-password` | Public | Send token and new password in password. Returns 204 |
+| `POST` | `/auth/change-password` | Signed in | Send currentPassword and password. Returns 204 |
+| `GET` | `/admin/providers` | ADMIN | Up to 50 pending verified applicants |
+| `PUT` | `/admin/providers/{id}` | ADMIN | Send approved as a boolean. Pending decisions only |
+| `POST` | `/auth/logout` | Any | Revoke the current session and expire the browser cookie |
 | `GET` | `/cities` | Public | List active cities (Pune first) |
 | `GET` | `/profile/me` | Any | Get current user's profile |
 | `PUT` | `/profile/me` | Any | Update city, area, budget, occupation, userType |

@@ -3,6 +3,7 @@ package com.settlehub.dto;
 import com.settlehub.entity.Role;
 import com.settlehub.entity.UserType;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -18,7 +19,7 @@ public class RegisterRequest {
     private String email;
 
     @NotBlank(message = "Password is required")
-    @Size(min = 6, max = 64, message = "Password must be at least 6 characters")
+    @Size(min = 15, max = 72, message = "Password must be at least 15 characters and at most 72 UTF-8 bytes")
     private String password;
 
     @Size(max = 20)
@@ -36,7 +37,9 @@ public class RegisterRequest {
     @Size(max = 120)
     private String preferredArea;
 
+    @Min(0)
     private Integer budgetMin;
+    @Min(0)
     private Integer budgetMax;
 
     public String getName() { return name; }

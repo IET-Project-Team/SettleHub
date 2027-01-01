@@ -5,6 +5,7 @@ spring:
     password: ""
     driver-class-name: org.h2.Driver
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: create-drop
     show-sql: false
@@ -12,6 +13,8 @@ spring:
 app:
   jwt:
     secret: c2V0dGxlaHViLXRlc3Qtand0LXNlY3JldC1rZXktbXVzdC1iZS1sb25nLWVub3VnaC0yMDI2
-    expiration-ms: 3600000
+    expiration-ms: 900000
   cors:
     allowed-origins: http://localhost:5173
+  public-url: https://test.example.org
+  mail-from: accounts@example.org

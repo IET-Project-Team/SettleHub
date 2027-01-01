@@ -3,6 +3,8 @@ import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
+import AccountPage from './pages/AccountPage';
+import ProviderReview from './pages/ProviderReview';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -41,6 +43,11 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
+              {['forgot-password', 'reset-password', 'verify-email', 'resend-verification'].map(action =>
+                <Route key={action} path={'/' + action} element={<AccountPage key={action} action={action} />} />
+              )}
+              <Route path="/change-password" element={<ProtectedRoute><AccountPage action="change-password" /></ProtectedRoute>} />
+              <Route path="/admin/providers" element={<ProtectedRoute><ProviderReview /></ProtectedRoute>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
